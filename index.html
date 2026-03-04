@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pasta Bar Miami — Beta</title>
+  <meta name="description" content="Pasta Bar Miami — beta shop: scegli pasta, grammatura e abbina sughi. Checkout esterno." />
+  <style>
+    :root{
+      /* PALETTE PASTA (giallo/semola) */
+      --bg:#fff6d8;
+      --card:#ffffffcc;
+      --text:#2a2416;
+      --muted:#7b6a3b;
+      --border:#efd98b;
+
+      --btn:#f5c542;     /* giallo pasta */
+      --btnText:#2a2416;
+
+      --ghostBg:#fff9e7;
+      --headerBg: rgba(255, 250, 229, .75);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1200px 600px at 20% 0%, #ffe9a3 0%, var(--bg) 60%);
+      color:var(--text);
+    }
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1100px, 92vw); margin:0 auto}
+    .muted{color:var(--muted)}
+
+    .header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: var(--headerBg);
+      border-bottom: 1px solid rgba(239,217,139,.9);
+    }
+    .header__inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:16px; flex-wrap:wrap}
+    .brand{display:flex; gap:12px; align-items:center}
+    .brand__logo{
+      width:44px; height:44px; display:grid; place-items:center;
+      border:1px solid var(--border); border-radius:16px;
+      background: linear-gradient(135deg, #ffe08a, #ffd15c);
+      position:relative;
+      overflow:hidden;
+    }
+    .brand__logo::after{
+      content:"";
+      position:absolute; inset:-60%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 55%);
+      transform: rotate(12deg);
+    }
+    .brand__logo span{z-index:1; font-size:22px}
+    .brand__name{font-weight:900; letter-spacing:.2px}
+    .brand__tag{font-size:13px; color:var(--muted)}
+    .nav{display:flex; gap:16px; font-size:14px; color:var(--muted); flex-wrap:wrap}
+    .nav a:hover{color:var(--text)}
+
+    .hero{padding:44px 0 10px}
+    .hero h1{font-size:40px; line-height:1.05; margin:0 0 10px}
+    .hero p{margin:0}
+    .hero__cta{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap}
+
+    .section{padding:26px 0}
+    .section__head{display:flex; align-items:end; justify-content:space-between; gap:14px; flex-wrap:wrap}
+    .section__head h2{margin:0}
+    .filters{display:flex; gap:10px; flex-wrap:wrap}
+    .input,.select{
+      background: rgba(255,255,255,.65);
+      border: 1px solid rgba(239,217,139,.95);
+      color: var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      outline:none;
+    }
+    .input{min-width:240px}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+      margin-top:14px;
+    }
+    @media (max-width: 900px){ .grid{grid-template-columns: repeat(2, 1fr);} }
+    @media (max-width: 560px){ .grid{grid-template-columns: 1fr;} }
+
+    .card{
+      border:1px solid rgba(239,217,139,.9);
+      border-radius:18px;
+      background: var(--card);
+      box-shadow: 0 10px 30px rgba(0,0,0,.10);
+      padding:14px;
+    }
+
+    .item__top{display:flex; justify-content:space-between; gap:10px; align-items:flex-start}
+    .badges{display:flex; gap:6px; flex-wrap:wrap}
+    .badge{
+      font-size:12px;
+      color: var(--muted);
+      border:1px solid rgba(239,217,139,.95);
+      border-radius:999px;
+      padding:4px 8px;
+      background: rgba(255,249,231,.75);
+    }
+    .item__title{font-weight:900; margin:8px 0 4px; font-size:16px}
+    .item__desc{margin:0; color:var(--muted); font-size:13px; line-height:1.4}
+    .item__bottom{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; flex-wrap:wrap}
+    .price{font-weight:900}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(0,0,0,.08);
+      background: var(--btn);
+      color: var(--btnText);
+      cursor:pointer;
+      font-weight:800;
+    }
+    .btn:hover{opacity:.95}
+    .btn--ghost{
+      background: var(--ghostBg);
+      color: var(--text);
+      border: 1px solid rgba(239,217,139,.95);
+      font-weight:800;
+    }
+    .btn--small{padding:8px 10px; border-radius:12px; font-size:14px}
+
+    .footer{padding:28px 0; border-top:1px solid rgba(239,217,139,.9); margin-top:26px}
+    .footer__inner{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; color:var(--muted)}
+    .list{margin:10px 0 0; padding-left:18px; color:var(--muted)}
+    .list li{margin:8px 0}
+
+    /* --- PLACEHOLDER GRAFICHE --- */
+    .thumb{
+      width: 100%;
+      height: 150px;
+      border-radius: 16px;
+      border: 1px solid rgba(239,217,139,.95);
+      background: linear-gradient(135deg, rgba(255,255,255,.45), rgba(255,255,255,.15));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .thumb::after{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 55%);
+      transform: rotate(12deg);
+    }
+    .thumb__icon{
+      font-size: 52px;
+      z-index:1;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,.15));
+    }
+    .thumb__label{
+      position:absolute;
+      bottom:10px;
+      left:10px;
+      z-index:1;
+      font-size:12px;
+      color: var(--muted);
+      border:1px solid rgba(239,217,139,.95);
+      background: rgba(255,249,231,.85);
+      padding:4px 8px;
+      border-radius:999px;
+    }
+    .thumb--pasta{ background: linear-gradient(135deg, #ffe08a, #ffd15c); }
+    .thumb--sauce{ background: linear-gradient(135deg, #ffb2a3, #ff7d6a); }
+
+    .card:hover .thumb{
+      transform: translateY(-1px);
+      transition: transform .15s ease;
+    }
+
+    /* MODAL */
+    .modal{position:fixed; inset:0; display:none}
+    .modal[aria-hidden="false"]{display:block}
+    .modal__backdrop{position:absolute; inset:0; background: rgba(0,0,0,.45)}
+    .modal__panel{
+      position:relative;
+      width:min(720px, 92vw);
+      margin: 8vh auto;
+      border-radius:20px;
+      background: rgba(255,250,229,.97);
+      border:1px solid rgba(239,217,139,.95);
+      padding:16px;
+      box-shadow: 0 18px 60px rgba(0,0,0,.25);
+    }
+    .modal__close{
+      position:absolute; top:10px; right:10px;
+      background: rgba(255,249,231,.85);
+      border:1px solid rgba(239,217,139,.95);
+      color: var(--text);
+      border-radius:12px;
+      padding:8px 10px;
+      cursor:pointer;
+      font-weight:900;
+    }
+    .row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+    .grow{flex:1}
+    .hr{height:1px; background: rgba(239,217,139,.95); margin:14px 0}
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <div class="brand">
+        <div class="brand__logo"><span>🍝</span></div>
+        <div>
+          <div class="brand__name">Pasta Bar Miami</div>
+          <div class="brand__tag">Fresh pasta • sauces • Miami</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#pasta">Pasta</a>
+        <a href="#sauces">Sughi</a>
+        <a href="#beta">Beta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>La tua pasta, la tua grammatura, il tuo sugo.</h1>
+      <p class="muted">
+        Beta del negozio: acquisto con checkout esterno. (Per ora pasta e sugo sono acquisti separati.)
+      </p>
+      <div class="hero__cta">
+        <a class="btn" href="#pasta">Scegli la pasta</a>
+        <a class="btn btn--ghost" href="#sauces">Abbina un sugo</a>
+      </div>
+    </section>
+
+    <section id="pasta" class="section">
+      <div class="section__head">
+        <h2>Pasta</h2>
+        <div class="filters">
+          <input id="searchPasta" class="input" placeholder="Cerca (es. rigatoni, spaghetti)..." />
+          <select id="filterType" class="select">
+            <option value="all">Tutti i tipi</option>
+          </select>
+        </div>
+      </div>
+      <div id="pastaGrid" class="grid"></div>
+    </section>
+
+    <section id="sauces" class="section">
+      <div class="section__head">
+        <h2>Sughi abbinabili</h2>
+        <div class="filters">
+          <input id="searchSauce" class="input" placeholder="Cerca sugo (es. pesto, arrabbiata)..." />
+          <select id="filterSauceTag" class="select">
+            <option value="all">Tutti</option>
+          </select>
+        </div>
+      </div>
+      <div id="sauceGrid" class="grid"></div>
+    </section>
+
+    <section id="beta" class="section card">
+      <h2>Note Beta</h2>
+      <ul class="list">
+        <li>Checkout esterno: ogni prodotto/variante ha un link Stripe.</li>
+        <li>Per avere un “carrello vero” (pasta + sugo nello stesso checkout) si fa in fase 2 con backend.</li>
+        <li>Per rendere già la beta più “carrello”: crea “kit” pasta+sugo con un solo link Stripe.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>© <span id="year"></span> Pasta Bar Miami — Beta</div>
+      <div class="muted">Miami, FL • Instagram: @pastabarmiami</div>
+    </div>
+  </footer>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close="1"></div>
+    <div class="modal__panel" role="dialog" aria-modal="true">
+      <button class="modal__close" data-close="1" aria-label="Chiudi">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const PASTA = [
+      {
+        id: "spaghetti",
+        name: "Spaghetti",
+        icon: "〰️",
+        type: "Lunga",
+        desc: "Classica, perfetta per sughi leggeri e cremosi.",
+        weights: [
+          { label: "250g", price: 6.9, stripeLink: "https://buy.stripe.com/INSERISCI_LINK_SPAGHETTI_250" },
+          { label: "500g", price: 11.9, stripeLink: "https://buy.stripe.com/INSERISCI_LINK_SPAGHETTI_500" }
+        ],
+        pairsWith: ["pomodoro", "cacioepepe", "pesto"]
+      },
+      {
+        id: "rigatoni",
+        name: "Rigatoni",
+        icon: "🟫",
+        type: "Corta",
+        desc: "Tiene bene il sugo, top con ragù e arrabbiata.",
+        weights: [
+          { label: "250g", price: 7.5, stripeLink: "https://buy.stripe.com/INSERISCI_LINK_RIGATONI_250" },
+          { label: "500g", price: 12.9, stripeLink: "https://buy.stripe.com/INSERISCI_LINK_RIGATONI_500" }
+        ],
+        pairsWith: ["ragu", "arrabbiata", "alfredo"]
+      },
+      {
+        id: "penne",
+        name: "Penne Rigate",
+        icon: "🖊️",
+        type: "Corta",
+        desc: "Versatili: dal pesto all’arrabbiata.",
+        weights: [
+          { label: "250g", price: 6.9, stripeLink: "https://buy.stripe.com/INSERISCI_LINK_PENNE_250" },
+          { label: "500g", price: 11.9, stripeLink: "https://buy.stripe.com/INSERISCI_LINK_PENNE_500" }
+        ],
+        pairsWith: ["pesto", "arrabbiata", "pomodoro"]
+      },
+      {
+        id: "fusilli",
+        name: "Fusilli",
+        icon: "🌀",
+        type: "Corta",
+        desc: "Cattura i sughi: ideale con pesto e pomodoro.",
+        weights: [
+          { label: "250g", price: 7.2, stripeLink: "https://buy.stripe.com/INSERISCI_LINK_FUSILLI_250" },
+          { label: "500g", price: 12.4, stripeLink: "https://buy.stripe.com/INSERISCI_LINK_FUSILLI_500" }
+        ],
+        pairsWith: ["pesto", "pomodoro", "arrabbiata"]
+      },
+      {
+        id: "tagliatelle",
+        name: "Tagliatelle",
+        icon: "🎗️",
+        type: "Lunga",
+        desc: "Più corpose: fantastiche con ragù e creme.",
+        weights: [
+          { label: "250g", price: 8.4, stripeLink: "https://buy.stripe.com/INSERISCI_LINK_TAGLIATELLE_250" },
+          { label: "500g", price: 14.9, stripeLink: "https://buy.stripe.com/INSERISCI_LINK_TAGLIATELLE_500" }
+        ],
+        pairsWith: ["ragu", "alfredo", "cacioepepe"]
+      },
+      {
+        id: "orecchiette",
+        name: "Orecchiette",
+        icon: "👂",
+        type: "Corta",
+        desc: "Perfette con sughi più densi e saporiti.",
+        weights: [
+          { label: "250g", price: 7.9, stripeLink: "https://buy.stripe.com/INSERISCI_LINK_ORECCHIETTE_250" },
+          { label: "500g", price: 13.9, stripeLink: "https://buy.stripe.com/INSERISCI_LINK_ORECCHIETTE_500" }
+        ],
+        pairsWith: ["ragu", "pomodoro", "alfredo"]
+      }
+    ];
+
+    const SAUCES = [
+      {
+        id: "pomodoro",
+        name: "Sugo al Pomodoro",
+        icon: "🍅",
+        tag: "Classico",
+        desc: "Pomodoro, basilico, olio EVO.",
+        size: "250ml",
+        price: 7.0,
+        stripeLink: "https://buy.stripe.com/INSERISCI_LINK_SUGO_POMODORO"
+      },
+      {
+        id: "pesto",
+        name: "Pesto Genovese",
+        icon: "🌿",
+        tag: "Erbaceo",
+        desc: "Basilico, pinoli, parmigiano.",
+        size: "250ml",
+        price: 9.5,
+        stripeLink: "https://buy.stripe.com/INSERISCI_LINK_SUGO_PESTO"
+      },
+      {
+        id: "arrabbiata",
+        name: "Arrabbiata",
+        icon: "🌶️",
+        tag: "Piccante",
+        desc: "Pomodoro e peperoncino.",
+        size: "250ml",
+        price: 8.0,
+        stripeLink: "https://buy.stripe.com/INSERISCI_LINK_SUGO_ARRABBIATA"
+      },
+      {
+        id: "ragu",
+        name: "Ragù",
+        icon: "🥩",
+        tag: "Ricco",
+        desc: "Ragù in stile tradizionale.",
+        size: "250ml",
+        price: 10.5,
+        stripeLink: "https://buy.stripe.com/INSERISCI_LINK_SUGO_RAGU"
+      },
+      {
+        id: "cacioepepe",
+        name: "Cacio e Pepe (crema)",
+        icon: "🧀",
+        tag: "Cremoso",
+        desc: "Pecorino e pepe nero.",
+        size: "250ml",
+        price: 10.0,
+        stripeLink: "https://buy.stripe.com/INSERISCI_LINK_CACIOEPEPE"
+      },
+      {
+        id: "alfredo",
+        name: "Alfredo",
+        icon: "🥛",
+        tag: "Cremoso",
+        desc: "Burro e parmigiano (stile Miami).",
+        size: "250ml",
+        price: 10.0,
+        stripeLink: "https://buy.stripe.com/INSERISCI_LINK_ALFREDO"
+      }
+    ];
+
+    const el = (id) => document.getElementById(id);
+    const uniq = (arr) => [...new Set(arr)];
+    const money = (x) => `$${Number(x).toFixed(2)}`;
+
+    function buildFilters(){
+      const types = uniq(PASTA.map(p => p.type)).sort();
+      const selType = el("filterType");
+      types.forEach(t => {
+        const o = document.createElement("option");
+        o.value = t; o.textContent = t;
+        selType.appendChild(o);
+      });
+
+      const tags = uniq(SAUCES.map(s => s.tag)).sort();
+      const selTag = el("filterSauceTag");
+      tags.forEach(t => {
+        const o = document.createElement("option");
+        o.value = t; o.textContent = t;
+        selTag.appendChild(o);
+      });
+    }
+
+    function renderPasta(){
+      const q = (el("searchPasta").value || "").toLowerCase().trim();
+      const type = el("filterType").value;
+
+      const items = PASTA.filter(p => {
+        const matchQ = !q || (p.name + " " + p.desc).toLowerCase().includes(q);
+        const matchType = (type === "all") || p.type === type;
+        return matchQ && matchType;
+      });
+
+      const grid = el("pastaGrid");
+      grid.innerHTML = "";
+
+      items.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const minPrice = Math.min(...p.weights.map(w => w.price));
+        const icon = p.icon || "🍝";
+
+        card.innerHTML = `
+          <div class="thumb thumb--pasta">
+            <div class="thumb__icon">${icon}</div>
+            <div class="thumb__label">${p.name}</div>
+          </div>
+
+          <div class="item__top" style="margin-top:12px">
+            <div class="grow">
+              <div class="badges">
+                <span class="badge">${p.type}</span>
+                <span class="badge">${p.weights.map(w => w.label).join(" • ")}</span>
+              </div>
+              <div class="item__title">${p.name}</div>
+              <p class="item__desc">${p.desc}</p>
+            </div>
+            <button class="btn btn--ghost btn--small" data-open="${p.id}">Dettagli</button>
+          </div>
+
+          <div class="item__bottom">
+            <div class="muted">Da ${money(minPrice)}</div>
+            <button class="btn btn--small" data-open="${p.id}">Scegli grammatura</button>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll("[data-open]").forEach(b => {
+        b.addEventListener("click", () => openPastaModal(b.getAttribute("data-open")));
+      });
+    }
+
+    function renderSauces(){
+      const q = (el("searchSauce").value || "").toLowerCase().trim();
+      const tag = el("filterSauceTag").value;
+
+      const items = SAUCES.filter(s => {
+        const matchQ = !q || (s.name + " " + s.desc).toLowerCase().includes(q);
+        const matchTag = (tag === "all") || s.tag === tag;
+        return matchQ && matchTag;
+      });
+
+      const grid = el("sauceGrid");
+      grid.innerHTML = "";
+
+      items.forEach(s => {
+        const card = document.createElement("div");
+        card.className = "card";
+        const icon = s.icon || "🫙";
+
+        card.innerHTML = `
+          <div class="thumb thumb--sauce">
+            <div class="thumb__icon">${icon}</div>
+            <div class="thumb__label">${s.name}</div>
+          </div>
+
+          <div class="item__top" style="margin-top:12px">
+            <div class="grow">
+              <div class="badges">
+                <span class="badge">${s.tag}</span>
+                <span class="badge">${s.size}</span>
+              </div>
+              <div class="item__title">${s.name}</div>
+              <p class="item__desc">${s.desc}</p>
+            </div>
+          </div>
+
+          <div class="item__bottom">
+            <div class="price">${money(s.price)}</div>
+            <a class="btn btn--small" href="${s.stripeLink}" target="_blank" rel="noopener">Compra sugo</a>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function openPastaModal(pastaId){
+      const p = PASTA.find(x => x.id === pastaId);
+      if(!p) return;
+
+      const suggested = SAUCES.filter(s => p.pairsWith.includes(s.id));
+
+      const weightsHtml = p.weights.map(w => `
+        <div class="card" style="padding:12px">
+          <div class="row">
+            <div class="grow">
+              <div class="item__title" style="margin:0">${p.name} — ${w.label}</div>
+              <div class="muted">Pasta ${p.type}</div>
+            </div>
+            <div class="price">${money(w.price)}</div>
+            <a class="btn btn--small" href="${w.stripeLink}" target="_blank" rel="noopener">Compra pasta</a>
+          </div>
+        </div>
+      `).join("");
+
+      const saucesHtml = suggested.map(s => `
+        <div class="card" style="padding:12px">
+          <div class="row">
+            <div class="grow">
+              <div class="item__title" style="margin:0">${s.name}</div>
+              <div class="muted">${s.tag} • ${s.size}</div>
+            </div>
+            <div class="price">${money(s.price)}</div>
+            <a class="btn btn--small btn--ghost" href="${s.stripeLink}" target="_blank" rel="noopener">Aggiungi sugo</a>
+          </div>
+        </div>
+      `).join("");
+
+      el("modalBody").innerHTML = `
+        <h2 style="margin:6px 0 0">${p.name}</h2>
+        <p class="muted" style="margin:6px 0 0">${p.desc}</p>
+
+        <div class="hr"></div>
+        <h3 style="margin:0 0 10px">Scegli grammatura</h3>
+        <div style="display:grid; gap:10px">${weightsHtml}</div>
+
+        <div class="hr"></div>
+        <h3 style="margin:0 0 10px">Sughi consigliati</h3>
+        <p class="muted" style="margin:0 0 10px">
+          Beta: il checkout è separato (pasta e sugo vengono acquistati con link diversi).
+          Se vuoi, puoi creare dei “kit” pasta+sugo con un solo link.
+        </p>
+        <div style="display:grid; gap:10px">${saucesHtml || `<div class="muted">Nessun suggerimento per ora.</div>`}</div>
+      `;
+
+      openModal();
+    }
+
+    function openModal(){ el("modal").setAttribute("aria-hidden","false"); }
+    function closeModal(){ el("modal").setAttribute("aria-hidden","true"); }
+
+    function wireEvents(){
+      el("searchPasta").addEventListener("input", renderPasta);
+      el("filterType").addEventListener("change", renderPasta);
+
+      el("searchSauce").addEventListener("input", renderSauces);
+      el("filterSauceTag").addEventListener("change", renderSauces);
+
+      el("modal").addEventListener("click", (e) => {
+        const t = e.target;
+        if(t && t.getAttribute && t.getAttribute("data-close") === "1") closeModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if(e.key === "Escape") closeModal();
+      });
+    }
+
+    (function init(){
+      el("year").textContent = new Date().getFullYear();
+      buildFilters();
+      wireEvents();
+      renderPasta();
+      renderSauces();
+    })();
+  </script>
+</body>
+</html>
